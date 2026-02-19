@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ali Deveci — Bilgisayar Teknik Servisi</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #00ff88;
+    --green-dim: #00cc6a;
+    --green-glow: rgba(0,255,136,0.15);
+    --bg: #060a08;
+    --bg2: #0c120e;
+    --border: rgba(0,255,136,0.2);
+    --text: #c8d8cc;
+    --mono: 'Share Tech Mono', monospace;
+    --sans: 'Barlow', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+  }
+
+  /* Animated grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,136,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,136,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: gridMove 20s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 60% 40%, rgba(0,255,136,0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+    animation: pulse 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes gridMove { from { transform: translateY(0); } to { transform: translateY(40px); } }
+  @keyframes pulse { from { opacity: 0.5; } to { opacity: 1; } }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    width: min(520px, 94vw);
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 0 80px rgba(0,255,136,0.08), 0 0 0 1px rgba(0,255,136,0.06) inset;
+    animation: cardIn 0.8s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Top accent bar */
+  .top-bar {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--green), var(--green-dim), transparent);
+    animation: scanline 3s ease-in-out infinite alternate;
+  }
+  @keyframes scanline {
+    from { opacity: 0.6; }
+    to   { opacity: 1; }
+  }
+
+  /* Header */
+  .header {
+    padding: 36px 36px 28px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--green), transparent);
+    opacity: 0.4;
+  }
+
+  .sys-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--green);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    opacity: 0.8;
+    animation: blink 2s step-end infinite;
+  }
+  .sys-label span { animation: blink 1.2s step-end infinite; }
+  @keyframes blink { 50% { opacity: 0.4; } }
+
+  .name {
+    font-family: var(--sans);
+    font-size: clamp(28px, 7vw, 38px);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.5px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .name em {
+    color: var(--green);
+    font-style: normal;
+  }
+
+  .tagline {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--green);
+    opacity: 0.7;
+    letter-spacing: 1px;
+  }
+
+  /* Services */
+  .services {
+    padding: 28px 36px;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .service-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: rgba(0,255,136,0.02);
+    transition: all 0.25s ease;
+    cursor: default;
+  }
+
+  .service-item:hover {
+    border-color: var(--green);
+    background: var(--green-glow);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0,255,136,0.1);
+  }
+
+  .service-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .service-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: #d0e8d8;
+    line-height: 1.3;
+  }
+
+  .service-text small {
+    display: block;
+    font-weight: 300;
+    font-size: 11px;
+    color: rgba(200,216,204,0.5);
+    margin-top: 2px;
+  }
+
+  /* Contact */
+  .contact {
+    padding: 28px 36px 32px;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--green);
+    opacity: 0.6;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    text-decoration: none;
+    color: var(--text);
+    background: rgba(255,255,255,0.01);
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-link::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--green);
+    transform: scaleY(0);
+    transition: transform 0.2s ease;
+    transform-origin: bottom;
+  }
+
+  .contact-link:hover {
+    border-color: rgba(0,255,136,0.5);
+    background: var(--green-glow);
+    color: #fff;
+    transform: translateX(4px);
+    box-shadow: 0 0 20px rgba(0,255,136,0.08);
+  }
+
+  .contact-link:hover::before {
+    transform: scaleY(1);
+  }
+
+  .link-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,255,136,0.08);
+    border-radius: 3px;
+    font-size: 15px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover .link-icon {
+    background: rgba(0,255,136,0.18);
+    border-color: var(--green);
+  }
+
+  .link-info { flex: 1; }
+  .link-type {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--green);
+    opacity: 0.7;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .link-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: #e0ece4;
+  }
+
+  .link-arrow {
+    font-family: var(--mono);
+    color: var(--green);
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+    transform: translateX(-6px);
+    font-size: 14px;
+  }
+  .contact-link:hover .link-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Footer */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 14px 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-mono {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: rgba(0,255,136,0.35);
+    letter-spacing: 1px;
+  }
+
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--green);
+    opacity: 0.7;
+  }
+
+  .status-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 6px var(--green);
+    animation: statusPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes statusPulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 6px var(--green); }
+    50% { opacity: 0.4; box-shadow: 0 0 2px var(--green); }
+  }
+
+  /* Scan line effect */
+  .card::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0; right: 0;
+    height: 100%;
+    background: linear-gradient(transparent 0%, rgba(0,255,136,0.03) 50%, transparent 100%);
+    animation: scanPass 6s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes scanPass {
+    from { top: -100%; }
+    to { top: 100%; }
+  }
+
+  @media (max-width: 420px) {
+    .header, .contact, .footer { padding-left: 22px; padding-right: 22px; }
+    .services { padding: 22px; grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="top-bar"></div>
+
+  <div class="header">
+    <div class="sys-label">// teknik uzman<span>_</span></div>
+    <h1 class="name">Ali <em>Deveci</em></h1>
+    <p class="tagline">Bilgisayar Teknik Servisi &amp; Danışmanlık</p>
+  </div>
+
+  <div class="services">
+    <div class="service-item">
+      <span class="service-icon">🔧</span>
+      <div class="service-text">
+        Bilgisayar Tamiri
+        <small>Donanım & yazılım sorunları</small>
+      </div>
+    </div>
+    <div class="service-item">
+      <span class="service-icon">💡</span>
+      <div class="service-text">
+        Teknik Danışmanlık
+        <small>Sistem kurulum & optimizasyon</small>
+      </div>
+    </div>
+    <div class="service-item">
+      <span class="service-icon">🛡️</span>
+      <div class="service-text">
+        Virüs Temizleme
+        <small>Güvenlik & koruma</small>
+      </div>
+    </div>
+    <div class="service-item">
+      <span class="service-icon">⚡</span>
+      <div class="service-text">
+        Hızlandırma
+        <small>Performans iyileştirme</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact">
+    <div class="section-label">// iletişim</div>
+    <div class="contact-links">
+
+      <a href="tel:+905324236334" class="contact-link">
+        <div class="link-icon">📞</div>
+        <div class="link-info">
+          <span class="link-type">Telefon</span>
+          <span class="link-value">0532 423 63 34</span>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <a href="mailto:alideveci@gmail.com" class="contact-link">
+        <div class="link-icon">✉️</div>
+        <div class="link-info">
+          <span class="link-type">E-posta</span>
+          <span class="link-value">alideveci@gmail.com</span>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <a href="https://wa.me/905324236334" target="_blank" class="contact-link">
+        <div class="link-icon">💬</div>
+        <div class="link-info">
+          <span class="link-type">WhatsApp</span>
+          <span class="link-value">Mesaj Gönder</span>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="footer-mono">© 2025 Ali Deveci</span>
+    <div class="status">
+      <div class="status-dot"></div>
+      hizmet aktif
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
